@@ -33,7 +33,7 @@
 <body>
 <main class="card">
   <div class="spinner" id="spinner"></div>
-  <h1>Opening Clasher ST…</h1>
+  <h1 id="title">Opening Clasher ST…</h1>
   <p id="msg">Taking you there.</p>
   <a class="btn primary hidden" id="open-app" href="#">Open in the app</a>
   <a class="btn secondary hidden" id="open-web" href="#">Continue in the browser</a>
@@ -57,12 +57,27 @@
   try { route = decodeURIComponent((location.hash || '').replace(/^#/, '')); } catch (e) {}
   if (!/^\/[A-Za-z0-9_\-\/%.@]*$/.test(route) || route.indexOf('//') === 0) route = '/';
 
+  // Password reset email (137): "#/reset-password?token_hash=…&type=recovery".
+  // The one-time token goes to the app or the web build, which check it with
+  // Supabase. Only a token of the expected shape is passed on.
+  var resetQuery = '';
+  var resetMatch = /^#\/reset-password\?(.*)$/.exec(location.hash || '');
+  if (resetMatch) {
+    var rp = new URLSearchParams(resetMatch[1]);
+    var token = rp.get('token_hash') || '';
+    if (rp.get('type') === 'recovery' && /^[A-Za-z0-9_\-]{10,200}$/.test(token)) {
+      route = '/reset-password';
+      resetQuery = '?token_hash=' + encodeURIComponent(token) + '&type=recovery';
+    }
+  }
+
   // The web app gets the screen twice, so it opens whichever URL strategy
   // the build uses: "?link=" for the path strategy (the router's guard turns
   // it into the screen) and "#" for the hash strategy.
-  var webUrl = new URL(CONFIG.webApp, location.href).href.split('#')[0].split('?')[0] +
-    (route === '/' ? '' : '?link=' + encodeURIComponent(route) + '#' + route);
-  var appUrl = CONFIG.scheme + '://open' + route;
+  var webBase = new URL(CONFIG.webApp, location.href).href.split('#')[0].split('?')[0];
+  var webUrl = resetQuery ? webBase + resetQuery :
+    webBase + (route === '/' ? '' : '?link=' + encodeURIComponent(route) + '#' + route);
+  var appUrl = CONFIG.scheme + '://open' + route + resetQuery;
 
   var ua = navigator.userAgent || '';
   var isAndroid = /Android/i.test(ua);
@@ -81,10 +96,12 @@
   }
   function intentUrl() {
     // Opens the app when it's installed; Chrome goes to the web app otherwise.
-    return 'intent://open' + route + '#Intent;scheme=' + CONFIG.scheme +
+    return 'intent://open' + route + resetQuery + '#Intent;scheme=' + CONFIG.scheme +
       (CONFIG.androidPackage.indexOf('YOUR.') === 0 ? '' : ';package=' + CONFIG.androidPackage) +
       ';S.browser_fallback_url=' + encodeURIComponent(webUrl) + ';end';
   }
+
+  if (resetQuery) $('title').textContent = 'Reset your password';
 
   if (isAndroid) {
     // Normally the installed app takes this link before the page loads
