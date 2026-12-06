@@ -36609,14 +36609,15 @@ return s},
 adv:function adv(a,b,c){this.a=a
 this.b=b
 this.d=c},
-adw:function adw(a,b,c,d,e,f,g){var _=this
+adw:function adw(a,b,c,d,e,f,g,h){var _=this
 _.a=a
 _.b=b
 _.c=c
 _.d=d
 _.e=e
 _.f=f
-_.r=g},
+_.r=g
+_.w=h},
 adx:function adx(a,b,c){this.a=a
 this.b=b
 this.c=c},
@@ -184315,19 +184316,19 @@ break
 case 1:return A.i(q,r)}})
 return A.j($async$OR,r)},
 a25(a){return this.cvS(a)},
-cvS(a){var s=0,r=A.k(t.VN),q,p=this,o,n,m,l,k,j,i
+cvS(a){var s=0,r=A.k(t.VN),q,p=this,o,n,m,l,k,j,i,h,g,f
 var $async$a25=A.f(function(b,c){if(b===1)return A.h(c,r)
-for(;;)switch(s){case 0:j=A.q(["p_code",a],t.N,t.z)
-i=$.cA().b
-i===$&&A.b()
+for(;;)switch(s){case 0:g=A.q(["p_code",a],t.N,t.z)
+f=$.cA().b
+f===$&&A.b()
 s=3
-return A.c(A.b1(i,"tournaments_walkin_claim_preview","WalkinClaimRepository.tournaments_walkin_claim_preview",j),$async$a25)
+return A.c(A.b1(f,"tournaments_walkin_claim_preview","WalkinClaimRepository.tournaments_walkin_claim_preview",g),$async$a25)
 case 3:o=c
 p.DL(o)
 n=o.gkL()
-j=A.p(n.h(0,"tournament_id"))
-i=n.h(0,"tournament_name")
-i=A.p(i==null?"":i)
+g=A.p(n.h(0,"tournament_id"))
+f=n.h(0,"tournament_name")
+f=A.p(f==null?"":f)
 m=n.h(0,"display_name")
 m=A.p(m==null?"":m)
 l=n.h(0,"host_name")
@@ -184335,7 +184336,10 @@ l=A.p(l==null?"":l)
 k=A.ao(n.h(0,"matches"))
 k=k==null?null:B.c.E(k)
 if(k==null)k=0
-q=new A.adw(j,i,m,l,k,J.t(n.h(0,"already_in"),!0),A.eiq(n.h(0,"start_date")))
+j=J.t(n.h(0,"already_in"),!0)
+i=A.eiq(n.h(0,"start_date"))
+h=t.f
+q=new A.adw(g,f,m,l,k,j,h.b(n.h(0,"claim_block"))?A.Q(h.a(n.h(0,"claim_block")).h(0,"message")):null,i)
 s=1
 break
 case 1:return A.i(q,r)}})
@@ -199811,7 +199815,7 @@ s=A.d(o.b,i,i,i,i,i,B.eb,i,i,i)
 r=A.a([],t.s)
 q=o.d
 if(q.length!==0)r.push(q)
-q=o.r
+q=o.w
 if(q!=null)r.push(A.h1(i).bw(q))
 r=B.b.aC(r," \xb7 ")
 q=this.b
@@ -199823,7 +199827,8 @@ l=$.e()
 k=t.p
 r=A.b4(i,A.F(A.a([s,B.af,r,B.yW,m.aY1(a,l.i("walkin_played_as"),o.c),B.P,m.aY1(a,l.i("walkin_matches_label"),""+o.e)],k),B.r,i,B.f,B.h,0,B.i),i,14,!0,i,i,B.aV,!1)
 s=o.f
-j=s?l.i("walkin_already_in"):l.i("walkin_claim_explain")
+if(s){j=o.r
+if(j==null)j=l.i("walkin_already_in")}else j=l.i("walkin_claim_explain")
 q=A.d(j,i,i,i,i,i,A.w(i,i,n?q.k3:p,i,i,i,i,i,i,i,i,13,i,i,i,i,i,!0,i,i,i,i,i,i,i,i),i,i,i)
 l=l.i("walkin_claim_button")
 p=m.e
