@@ -1,11 +1,11 @@
 {
-    "name": "project_edmgmt",
-    "short_name": "project_edmgmt",
+    "name": "clasher_st",
+    "short_name": "clasher_st",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFD063",
     "theme_color": "#FFD063",
-    "description": "A new Flutter project.",
+    "description": "App for beyblade tournament and competitive",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
