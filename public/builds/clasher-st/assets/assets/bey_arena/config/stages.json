@@ -114,19 +114,28 @@
                   "blade": "1",
                   "ratchet": "1",
                   "bit": "1",
-                  "name": "Kai's Dran"
+                  "name": "Kai's Dran",
+                  "auras": [
+                    "haste_self"
+                  ]
                 },
                 {
                   "blade": "6",
                   "ratchet": "4",
                   "bit": "3",
-                  "name": "Kai's Leon"
+                  "name": "Kai's Leon",
+                  "auras": [
+                    "haste_self"
+                  ]
                 },
                 {
                   "blade": "9",
                   "ratchet": "6",
                   "bit": "5",
-                  "name": "Kai's Wizard"
+                  "name": "Kai's Wizard",
+                  "auras": [
+                    "haste_self"
+                  ]
                 }
               ]
             }
@@ -189,7 +198,18 @@
                         }
                       }
                     }
-                  ]
+                  ],
+                  "stats": {
+                    "defense": 1.3,
+                    "stamina": 1.2,
+                    "drive": 0.8,
+                    "massGrams": 1.15
+                  },
+                  "auras": [
+                    "slow_opponent",
+                    "stun_opponent"
+                  ],
+                  "auraLevel": 2
                 }
               ],
               "horde": {
@@ -298,7 +318,18 @@
                         }
                       }
                     }
-                  ]
+                  ],
+                  "stats": {
+                    "attack": 1.4,
+                    "drive": 1.25,
+                    "damageTaken": 0.85
+                  },
+                  "auras": [
+                    "stun_opponent",
+                    "haste_self",
+                    "slow_opponent"
+                  ],
+                  "auraLevel": 4
                 }
               ]
             }

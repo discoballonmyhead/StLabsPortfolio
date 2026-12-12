@@ -209,9 +209,27 @@
   },
   "skillPoints": {
     "perBeyLevel": 1,
-    "perPlayerLevel": 1
+    "perPlayerLevel": 1,
+    "rewards": {
+      "npc_win": 1,
+      "npc_loss": 0,
+      "campaign_clear": 1,
+      "campaign_first_clear": 2,
+      "campaign_loss": 0,
+      "pvp_win": 2,
+      "pvp_loss": 1
+    }
   },
   "currencyMigration": {
     "coins": "mc"
+  },
+  "auras": {
+    "starting": {
+      "slow_opponent": 1
+    },
+    "unlockCost": 2,
+    "levelCostBase": 2,
+    "levelCostPerLevel": 1,
+    "maxCarried": 3
   }
 }
