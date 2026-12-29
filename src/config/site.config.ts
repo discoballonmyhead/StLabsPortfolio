@@ -1181,159 +1181,199 @@ export const projects: ProjectConfig[] = [
       extraNote: "Upon request, your account and all associated data (including images, profile details, and match history) will be permanently deleted within 30 business days."
     }
   },
-
   {
-    slug: "edusync-platform",
-    name: "EduSync",
-    tagline: "A comprehensive education management, intelligent scheduling, and academic tracking system for modern institutions and students.",
+    slug: "edusync-platform",          // kept so existing links still work; change to "eduro" if you prefer
+    name: "Eduro",
+    tagline: "School and tutor management: organizations, teachers and students, timetables, IELTS scoring, report cards and parents, in one app.",
     year: "2026",
     platform: "Web",
     status: "In Development",
-    tech: ["Flutter", "Dart"],
-    label: "Web App · 2026",
+    tech: ["Flutter", "Dart", "Supabase", "PostgreSQL"],
+    label: "Android & Web App · 2026",
     appIconPath: "/icons/edusync.png",
     coverImage: "/icons/edusync.png",
 
     about: [
-      "A Flutter web app designed specifically for educators, students, and academic administrators to seamlessly manage daily schedules and track academic progress. Built to handle everything from individual study routines to campus-wide class deployments, it streamlines the friction of academic organization.",
-      "Features include dynamic weekly timetables, automated assignment deadline tracking, and a secure grading system that calculates student performance metrics over time. Built with BLoC state management and Clean Architecture to ensure rock-solid performance during peak usage hours like exam weeks and registration periods.",
-      "Administrators and teachers can manage curriculum delivery from a central dashboard, while students can view live schedule changes, upcoming deadlines, and personal academic histories directly from their own devices in real-time."
+      "Eduro is a Flutter app for language centres, schools and independent tutors. An organization signs up, is reviewed, and gets the tools it asked for; tutors can use the same tools on their own. Teachers and students can be kept on record before they ever make an account, and link their account later to see their own timetable.",
+      "It covers the daily work of a school: people and timetables, courses and homework, lesson scoring and attendance, IELTS mock tests across all four skills, report cards with PDF templates, rooms and meetings, payroll per session, finances, a parent CRM and a promo studio for posters.",
+      "Security is built in from the first step. When an organization is created, its owner makes an RSA-4096 ownership key on their own device, protected by a 24-word recovery phrase that is shown once and never leaves the device. Deleting the organization or handing it to a new owner needs that phrase. Every database call is checked against the person's role and the organization's permissions."
     ],
 
     features: [
-      "Dynamic visual timetables with collision detection for schedule conflicts",
-      "Automated deadline tracking, reminders, and calendar synchronization",
-      "Live interactive gradebooks that students and parents can view in real-time",
-      "Persistent student profiles with GPA and performance analytics",
-      "Secure assignment submission and digital resource sharing",
-      "Automated attendance logging and absence reporting",
-      "Mobile-optimized dashboard designed for on-the-go students and faculty"
+      "Organizations with review and approval, per-organization feature grants and roles with fine-grained permissions",
+      "Ownership keys: RSA-4096 key made on the device, 24-word recovery phrase shown once, needed to delete or transfer an organization",
+      "Teachers and students on record (no account needed), invite links, and automatic linking by email when they sign up",
+      "Weekly and one-off timetables for teachers and students, with a personal 'My schedule' view",
+      "IELTS mock tests: Listening and Reading (raw score to band, Academic or General Training), Writing (Task 1 and 2 criteria) and Speaking (16 sub-criteria), with the overall band rounded the IELTS way",
+      "Speaking tests handed to another examiner, who scores them from their own queue",
+      "Report cards with a template designer, PDF export and share links for parents",
+      "Courses with assignments and submissions, lesson scoring and attendance",
+      "Applications: students and teachers find an organization and apply; the organization accepts or declines",
+      "Rooms and bookings, meetings and events, team timetables",
+      "Payroll per session, finance dashboards and a parent and lead CRM",
+      "Promo studio: posters from templates with QR codes, shared straight to chat apps",
+      "Reporting and moderation: report organizations, people, posts or app problems, with screenshots; reviewed by administrators",
+      "Downloadable language packs; onboarding that asks what you need and tailors the home screen"
     ],
 
     stackNotes: [
-      "Flutter web frontend",
-      "Real-time database syncing across devices",
-      "Proprietary stack configuration for secure academic records and role-based access control"
+      "Flutter (Android and web) with BLoC/Cubit state management and a feature-first clean architecture",
+      "Supabase: PostgreSQL with row-level security and permission-checked database functions, Auth, Storage with signed links, Realtime and Edge Functions",
+      "WebCrypto for on-device RSA-4096, AES-256-GCM and PBKDF2; signed requests verified by an Edge Function",
+      "A separate administrator app, built from a shared core package"
     ],
 
-    // To add store listings later, uncomment and populate this block:
+    // To add store listings later, uncomment and fill in:
     // stores: {
-    //   googlePlay: "https://play.google.com/store/apps/details?id=...",
-    //   appStore: "https://apps.apple.com/app/..."
+    //   googlePlay: "https://play.google.com/store/apps/details?id=com.statelesslabs.eduro",
     // },
     hasAuthPages: true,
     hasEmailConfirmation: true,
     hasPasswordReset: true,
     build: { web: '/builds/eduro/index.html' },
     storeNote: "Public build, in active development.",
-    legalNote: "Accounts are required for students, faculty, and administrators. We collect academic and profile data necessary for institutional operations but zero data for targeted advertising. Educational records are protected under standard privacy frameworks.",
+    legalNote: "Accounts are required to use the app. Organizations own the records they keep about their students and staff; Eduro hosts them on their behalf. We collect only what is needed to run the service and nothing for advertising. Ownership recovery phrases never leave your device and cannot be recovered by us.",
     theme: {
-      accent: '#0ea5e9' // A professional academic blue
+      accent: '#0ea5e9'
     },
+
     privacy: {
-      updated: "October 26, 2026",
+      updated: "December 8, 2026",
       contact: "privacy@stateless-labs.com",
       collectsData: true,
-      androidPermission: false,
-      summaryOverride: "We only collect the data necessary to manage academic schedules, secure educational records, and facilitate classroom communication. We do not collect, sell, or share any student or faculty data for targeted advertising.",
+      androidPermission: true,           // notifications, and camera/photos only when you choose to attach a picture
+      summaryOverride: "We collect the data needed to run schools and tutoring on Eduro: accounts, the records organizations keep about their people, timetables, assessments and the files you upload. Data is encrypted in transit and at rest by our hosting provider, and access is limited by role and permission. We do not sell data or use it for advertising. Organization recovery phrases are created and kept on your device; we never receive them.",
       dataCollected: [
-        "Email address",
-        "Full name and student/faculty ID",
-        "Profile images",
-        "Academic schedules, grades, and submissions",
-        "Core authentication and security logs"
+        "Account: email address, name, username, profile picture",
+        "Records kept by organizations: names, email addresses and phone numbers of students, teachers and parents (including people without an account)",
+        "Timetables, attendance, lesson scores, IELTS and other assessment results, report cards, assignments and submissions",
+        "Organization data: members, roles, applications, rooms, payroll and finance entries",
+        "Files you upload: images, documents, video and design files",
+        "Reports you send: the description, an optional screenshot, the page and platform",
+        "Ownership keys: the public key, its fingerprint and the private key locked with your recovery phrase (the phrase itself is never sent)",
+        "Security and service logs: sign-ins, moderation actions, notification delivery"
       ]
     },
 
     terms: {
-      updated: "October 26, 2026",
+      updated: "December 8, 2026",
       contact: "legal@stateless-labs.com",
       hasAccounts: true,
       extraClauses: [
         {
           title: "Acceptance of Terms and Legal Compliance",
           body: [
-            "By accessing, registering for, or using this application, the user explicitly agrees to be bound by all conditions and terms outlined in this document.",
-            "Regardless of the language in which these terms are presented, translated, or read, by accepting them, the user acknowledges that they have fully read, completely understood, and agreed to all terms and conditions herein.",
-            "Users are strictly subject to, and must comply with, all local, state, and national education and privacy laws (such as FERPA or GDPR) in their jurisdiction. Any violation of applicable laws will result in an immediate and permanent ban.",
-            "The application, its developers, and operators take absolutely no responsibility for the actions, conduct, or legal violations of its users or participating institutions."
+            "By registering for or using Eduro, you agree to these terms. Whatever language you read them in, accepting them means you have read, understood and agreed to all of them.",
+            "You and the organizations you use Eduro with must follow the education and data protection laws that apply to you, such as the GDPR, FERPA, Vietnam's Decree 13/2023/ND-CP or Thailand's PDPA. Breaking these laws through Eduro can lead to suspension or a permanent ban.",
+            "Eduro and its operators are not responsible for the conduct, decisions or legal violations of users or organizations."
+          ]
+        },
+        {
+          title: "Data Ownership",
+          body: [
+            "Organizations own the records they create in Eduro: their students, teachers, parents, timetables, assessments, report cards, payroll and finance entries. Eduro stores and processes these records on the organization's behalf and only to provide the service.",
+            "You own what you create and upload yourself. You give us the limited permission needed to store, display, back up and send it to the people you share it with, and nothing more.",
+            "An organization that adds people who do not have an account, or enters their email addresses, confirms that it has the right to do so under the law that applies to it, including any consent required from students, parents or staff.",
+            "If a record carries your email address, you may link it to your account to see your own schedule and results. Organizations must only enter email addresses that belong to the person on record.",
+            "We do not sell personal data, and we do not use it for advertising or to train advertising models."
+          ]
+        },
+        {
+          title: "Ownership Keys and Recovery Phrases",
+          body: [
+            "When an organization is created, its owner's device makes an RSA-4096 ownership key. The private key is locked with AES-256-GCM using a key derived from a 24-word recovery phrase (PBKDF2-SHA-256). We store only the public key, its fingerprint and the locked private key.",
+            "The recovery phrase is shown once, when it is created. It is never sent to us and we cannot see, reset or recover it. You are responsible for writing it down and keeping it safe and private.",
+            "Deleting an organization or transferring its ownership requires the recovery phrase. The request is signed on your device and verified on our servers. Anyone who has your phrase and your account can perform these actions, so never share it.",
+            "If the phrase is lost, the owner cannot delete or transfer the organization themselves. Administrators may still act on a verified request from the owner, or where the law or these terms require it.",
+            "Each organization also has an AES-256 data key, protected with its ownership key, reserved for encrypting sensitive data in future features. Until a feature says otherwise, organization data is protected by the measures described under Security, not by this key."
+          ]
+        },
+        {
+          title: "Security",
+          body: [
+            "Data travels over encrypted connections (TLS). Our hosting provider encrypts the database and stored files at rest. Every request is checked against the signed-in person's role and the organization's permissions, private files are served through short-lived signed links, and administrator actions are logged.",
+            "No system is perfectly secure. You must keep your password and recovery phrase private, sign out of shared devices, and tell us at once about any suspected misuse of your account.",
+            "Trying to get around permissions, access other people's or organizations' data, scrape the service, or probe it for weaknesses without our written permission is prohibited and leads to an immediate ban. Responsible disclosure of security issues to the contact address is welcome."
+          ]
+        },
+        {
+          title: "Reporting, Moderation and Enforcement",
+          body: [
+            "Anyone can report an organization, a person, a post, a course, a design, a meeting or a problem with the app. A report can include a screenshot. Screenshots are stored privately and seen only by the reporter and our administrators.",
+            "Administrators review reports and may dismiss them, hide content, warn a user, suspend a user or an organization, or delete an organization. The reporter is told the outcome, and every action is recorded in a moderation log.",
+            "Reports must be made in good faith. Making false or repeated reports to harass someone, or using reporting to attack students, parents or staff, is itself a reason for suspension. To prevent abuse, the number of reports a person can send is limited.",
+            "Suspended users and organizations may appeal through the contact address. Where an organization is involved, we may also ask its administration for information."
+          ]
+        },
+        {
+          title: "Organization Approval and Responsibilities",
+          body: [
+            "Organizations are reviewed before they can use Eduro, and the features they asked for may be granted at approval. We may refuse, limit or withdraw approval at any time, for example if the information given is false.",
+            "Organizations are responsible for who they give roles and permissions to, for the accuracy of the records and results they publish, and for handling their people's data lawfully. Mishandling personal data, selling contact lists or abusing administrative access leads to suspension and the loss of approval.",
+            "Eduro is a software tool. It is not a school, does not grant qualifications, and is not responsible for the quality of teaching or for an organization's accreditation."
+          ]
+        },
+        {
+          title: "Assessments and IELTS Scores",
+          body: [
+            "IELTS band scores in Eduro are worked out from the scores teachers enter, using the published conversion tables and rounding rules. They are practice and mock results only, not official IELTS results.",
+            "Eduro is not affiliated with or endorsed by the British Council, IDP or Cambridge University Press & Assessment. Teachers and organizations are responsible for the scores they enter and share."
           ]
         },
         {
           title: "Academic Integrity and Account Rules",
           body: [
-            "Any misconduct intended to manipulate academic records will result in an immediate and permanent ban. This includes intentionally altering grades, forging submissions, or exploiting system mechanics to bypass deadlines.",
-            "Sharing account credentials to facilitate cheating or unauthorized access to academic materials is strictly prohibited. If an account is caught participating in these activities, it will be suspended and reported to the respective academic institution."
+            "Altering results without authority, forging submissions or report cards, or exploiting the app to get around deadlines leads to an immediate and permanent ban.",
+            "Accounts are personal. Sharing your sign-in to let someone cheat or reach materials they should not see is prohibited, and the organization concerned may be told."
           ]
         },
         {
-          title: "App Purpose and Institutional Independence",
+          title: "Content Guidelines",
           body: [
-            "This application is strictly provided as a software tool for managing education schedules and records. We are not an accredited educational institution and do not grant degrees, diplomas, or official academic credits.",
-            "Institutions using this platform are solely responsible for the validity of the education provided and for ensuring their curriculums comply with local accreditation boards."
+            "Do not upload or show sexual, explicit, hateful, discriminatory or violent content, or anything involving minors that is inappropriate, in posts, profiles, designs, courses or messages.",
+            "Uploading malware, content you have no right to share, or illegal material leads to an immediate and permanent ban, and we may report it to the authorities."
           ]
         },
         {
-          title: "Platform Neutrality and Academic Disputes",
+          title: "Deleting Data",
           body: [
-            "This platform operates as a neutral software provider. We do not mediate, arbitrate, or assume liability for grading disputes, disciplinary actions, or conflicts between students, parents, and educators.",
-            "Weaponizing the platform’s communication or reporting systems to maliciously attack, harass, or cyberbully other students or faculty is strictly prohibited and will result in immediate bans."
-          ]
-        },
-        {
-          title: "Content Guidelines and Bannable Offenses",
-          body: [
-            "Users are strictly prohibited from uploading or displaying sexual, explicit, discriminatory, or highly objectionable imagery or text in any assignments, profiles, or public forums.",
-            "Uploading malicious files, unauthorized copyrighted material, or using the platform to distribute illicit content will result in an immediate and permanent ban."
-          ]
-        },
-        {
-          title: "Resource Sharing Rules and Suspensions",
-          body: [
-            "Maintaining a fair academic environment is required. If an account is repeatedly flagged for selling completed assignments, distributing exam answers, or scamming peers, the account will be immediately suspended.",
-            "Suspended users must go through a formal appeal process with their institution's administration and our support team to have access reinstated."
-          ]
-        },
-        {
-          title: "Institution Conduct and Verification",
-          body: [
-            "Educational organizations are held to a higher standard of data protection. Institutions found guilty of mishandling student data, violating privacy laws, or abusing administrative privileges will be banned and stripped of their verification status on the platform.",
-            "Administrative abuse includes, but is not limited to, unauthorized mass data scraping, selling student contact lists, or failing to secure institutional access points."
+            "An organization's owner can permanently delete the organization with the recovery phrase. This removes its records, members, timetables, assessments and stored files, and it cannot be undone.",
+            "You can ask us to delete your account. Records that an organization keeps about you belong to that organization, which may have to keep them by law. Ask the organization directly, and we will help where we can."
           ]
         },
         {
           title: "Right to Terminate and Indemnification",
           body: [
-            "We reserve the right to suspend, terminate, or refuse service to any user or institution at any time, for any reason, without prior notice or liability, particularly in cases of security breaches.",
-            "By using this app, you agree to indemnify and hold harmless Stateless Labs from any claims, damages, or legal fees arising from your use of the platform, violation of these terms, or academic conflicts."
+            "We may suspend, terminate or refuse service to any user or organization, for example after a security incident or a breach of these terms, without notice where the situation requires it.",
+            "You agree to indemnify Stateless Labs against claims, damages and legal costs that arise from your use of Eduro, your breach of these terms or disputes between you and an organization, student, parent or teacher."
           ]
         },
         {
-          title: "Global Limitation of Liability",
+          title: "Limitation of Liability",
           body: [
-            "The developers and operators of this application assume no responsibility or liability for user interactions, the quality of education delivered, or user-generated content.",
-            "While operating globally, users and institutions access the application at their own risk, and we disclaim all warranties, express or implied, to the maximum extent permitted by law regarding uptime during critical academic periods."
+            "Eduro is provided as it is. To the maximum extent the law allows, we disclaim all warranties, including uptime during exams or registration periods, and we are not liable for user interactions, user content or the quality of education delivered.",
+            "We are not liable for losses caused by a lost or disclosed recovery phrase or password, or by actions taken with a valid phrase."
           ]
         }
       ]
     },
 
     cookies: {
-      updated: "October 26, 2026",
+      updated: "December 8, 2026",
       contact: "privacy@stateless-labs.com",
       usesCookies: false,
-      summaryOverride: "This app does not use cookies for tracking or targeted advertising.",
+      summaryOverride: "Eduro does not use cookies for tracking or advertising.",
       localStorageUse: [
-        "We only use local browser storage to keep you logged in securely and to save offline caches of your upcoming timetable and drafted assignments."
+        "Browser storage keeps you signed in, remembers your language and theme, and caches the language packs you downloaded so the app opens quickly.",
+        "Recovery phrases are never stored. They are kept only in memory while you write them down, then cleared."
       ]
     },
 
     deletion: {
-      identifierLabel: "Email address or Student ID",
-      extraNote: "Upon request, your account will be deleted within 30 business days. Note: If your account is managed by an educational institution, official academic records may be retained by the school in compliance with local education laws regardless of app deletion."
+      identifierLabel: "Email address of your account",
+      extraNote: "We delete your account within 30 days of a verified request. Records an organization keeps about you (for example results or timetables) belong to that organization and may be kept where the law requires; please contact the organization as well. Organization owners can delete their organization themselves with the recovery phrase."
     }
   },
-
   {
     slug: 'project-vault',
     name: 'Project Vault',

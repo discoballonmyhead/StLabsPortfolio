@@ -22,7 +22,9 @@
  * is no runtime import cycle with the particles system and no Strudel risk.
  */
 
-import type { ShapeName } from '@/particles/shapes'
+import { ShapeName } from "../particles"
+
+// import type { ShapeName } from '@/particles/shapes'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // TIMELINE RHYTHM  — the numbers you asked for
